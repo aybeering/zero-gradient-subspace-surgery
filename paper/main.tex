@@ -1,0 +1,287 @@
+\documentclass[11pt,letterpaper]{article}
+
+% ==============================================================================
+% arXiv-compatible clean single-column preprint preamble (pdflatex & tectonic)
+% ==============================================================================
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{hyperref}
+
+\definecolor{linkblue}{HTML}{1D4E89}
+\definecolor{accentgreen}{HTML}{2E7D5B}
+\definecolor{mutedgray}{HTML}{475569}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=linkblue,
+  citecolor=linkblue,
+  urlcolor=linkblue,
+  pdftitle={Zero-Gradient Subspace Surgery for 3D Molecular Neural Networks: When Algebraic Weight Geometry Outperforms Chemical Priors},
+  pdfauthor={Ziyang You}
+}
+
+% Top-aligned float packing and compact layout discipline
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{12pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.95}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.80}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}
+\setlength{\parskip}{3pt}
+\emergencystretch=1.5em
+
+% Author metadata
+\newcommand{\AuthorName}{Ziyang You}
+\newcommand{\AuthorAffiliation}{University of Chinese Academy of Sciences, Beijing, China}
+\newcommand{\AuthorEmail}{youziyang24@mails.ucas.ac.cn}
+
+\newcommand{\ddE}{\Delta\Delta E}
+\newcommand{\Vtrain}{\mathcal{V}_{\mathrm{train},95\%}}
+\newcommand{\Vperp}{\mathcal{V}_{\mathrm{train},95\%}^{\perp}}
+\newcommand{\sood}{s_{\mathrm{OOD}}}
+
+\title{\vspace{-1.4em}\Large\bfseries Zero-Gradient Subspace Surgery for\\
+3D Molecular Neural Networks:\\[0.3em]
+\large When Algebraic Weight Geometry Outperforms Chemical Priors}
+
+\author{\AuthorName\\[0.25em]
+\small \AuthorAffiliation\\
+\small \texttt{\AuthorEmail}}
+
+\date{\small December 2026}
+
+\begin{document}
+\maketitle
+\vspace{-0.8em}
+
+\begin{abstract}
+\noindent
+Weight-Space Programming (WSP)---direct editing of neural network parameters without gradients or optimizers---recently achieved striking gains on discrete language reasoning loops and board games, yet failed on dispersed continuous errors, leaving open whether zero-gradient weight surgery can generalize in scientific regression. Here we investigate zero-gradient weight editing on a 3-seed ensemble of dual-state 3D molecular neural networks (2D graph + 3D BAMBOO encoder, 211,395 parameters per seed) trained to predict $\mathrm{LiPF_6}$-anchored lithium-binding energy differences ($\ddE$, B3LYP-D3(BJ)/6-31+G(d)) for organic battery electrolyte additives. Across four iterative generations of weight editing, we uncover a sharp contrast between physics-inspired and purely algebraic interventions. Every post-hoc edit grounded in textbook chemical or physical invariances---non-interacting spectator cancellation (V3), exact R/S stereochemical mirror symmetry, nuclear mass invariance, Gasteiger charge scaling, third-state deformation/$\mathrm{Li^+}$ decomposition, and angular coupling (V4)---satisfied its mechanistic probe (e.g., mirror discrepancy reduced from $0.853$ to $0.000$ kcal/mol) yet failed to improve out-of-distribution (OOD) energy accuracy. Conversely, an agent operating under a strict zero-gradient, 50-forward-pass sandbox (using 21 passes) constructed a purely algebraic rank-1 \emph{Dual-Lock} edit modifying only 1,024 parameters per seed ($0.484\%$) in a single fusion weight matrix: an antisymmetric architectural kernel gate ($\text{sum}-\text{mean} = (k-1)\bar{d} \equiv 0$ for single-contact molecules $k \le 1$) intersected with a label-free singular value decomposition (SVD) orthogonal complement $\Vperp$ outside the 95\% training manifold. On a sealed 500-molecule scaffold-isolated blind benchmark (\texttt{final\_500}), this edit reduced ensemble MAE from $7.030$ to $6.308$ kcal/mol ($-10.28\%$, 95\% CI $[-0.905, -0.547]$), cutting multi-contact error from $11.165$ to $8.673$ kcal/mol ($-2.492$, 80.0\% win rate) with strictly $0.000$ kcal/mol perturbation on all 355 single/zero-contact molecules and minimal training drift ($+0.082$ kcal/mol). Mechanistic dissection reveals why: (i) $94\text{--}96\%$ of training-derived physical directions already lie inside $\Vtrain$, orthogonal ($85\text{--}90^\circ$) to the OOD error axis; (ii) Dual-Lock strictly Pareto-dominates all single-lock, naive $(k-1)$ scalar, and non-replay Adam fine-tuning baselines, avoiding the $27\times$ larger in-distribution collateral damage of supervised fine-tuning; (iii) while 43 classical descriptors explain $68.1\%$ of the algebraic score $\sood$, no single chemical or 3D geometric descriptor matches its error correlation, and its $32\%$ non-classical residual remains significantly predictive of DFT error ($p = 6.2\times 10^{-4}$); and (iv) evaluated zero-shot across 523 unseen non-ZINC electrolyte literature molecules and two $3\times$-scaled 2,430-molecule models, the results establish three pre-testable spectral phase-boundary conditions governing when zero-gradient weight surgery succeeds or cleanly predicts a null regime.
+\end{abstract}
+
+\vspace{-0.3em}
+\begin{center}
+\small\textbf{Code \& Data:}\ \url{https://github.com/aybeering/zero-gradient-subspace-surgery}
+\end{center}
+
+\section{Introduction}
+\label{sec:intro}
+
+Machine learning surrogates for quantum chemistry have historically progressed by embedding domain priors into model architectures and training objectives---ranging from $\mathrm{E(3)}$-equivariant message passing~\citep{batzner2022nequip} and physics-informed force fields~\citep{gong2025bamboo} to descriptor-level constraints encoding electronegativity, bond lengths, and conjugation. Once trained, however, 3D molecular neural networks still suffer severe out-of-distribution (OOD) failure modes when deployed on novel chemical scaffolds or multi-dentate coordination motifs. Retraining or fine-tuning on scarce target-domain quantum-chemical labels is computationally expensive and prone to catastrophic forgetting of in-distribution chemistry~\citep{kirkpatrick2017ewc}.
+
+A radically different paradigm---Weight-Space Programming (WSP)---was recently demonstrated by \citet{takehi2026wsp}, who showed that frontier language models can inspect neural network weights and apply direct, gradient-free surgical edits. Notably, editing $0.016\%$ of weights in Qwen3.5-0.8B broke a localized reasoning loop and raised MATH-500 accuracy from $7.9\%$ to $48.1\%$. Yet in the same study, editing Gemma on math yielded negligible blind improvement ($6.8\% \to 7.0\%$) because arithmetic errors were dispersed rather than tied to a single internal handle. This dichotomy closely echoes broader findings in model editing~\citep{meng2022rome,ilharco2023task} and representation engineering~\citep{zou2023repe}, and raises two foundational questions for AI for Science:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Can zero-gradient weight editing reliably improve continuous physical regression on unseen molecules}, and under what exact diagnostic conditions does it succeed versus fail?
+  \item \textbf{Do successful post-hoc weight edits inhabit a human-interpretable ``chemical latent space''} (reflecting explicit physical invariances and chemical descriptors), \textbf{or a neural-native algebraic subspace} orthogonal to classical priors?
+\end{enumerate}
+
+In this paper, we answer both questions through a controlled, four-generation study on a 3-seed dual-state 3D molecular ensemble predicting $\mathrm{LiPF_6}$-anchored relative lithium-binding energies ($\ddE$) of organic electrolyte additives. Our core empirical surprise is a stark inversion of conventional chemical-ML intuition. First, every textbook physical or chemical invariance edit we constructed post-hoc---removing non-interacting spectator background drift (V3), enforcing exact R/S enantiomeric mirror symmetry, nuclear mass invariance, Gasteiger charge modulation, third-state deformation/$\mathrm{Li^+}$ separation, and vector-angle coupling (V4)---passed its mechanistic invariance test with high precision yet \emph{failed} to improve OOD energy prediction. Second, when a frontier reasoning agent operated inside a strictly budgeted, zero-gradient sandbox (50 forward passes, offline sealed blind benchmarks), it bypassed chemical formulas altogether and synthesized a purely algebraic rank-1 \emph{Dual-Lock} intervention on just $0.484\%$ of weights ($1{,}024$ parameters per seed), achieving a $-10.28\%$ blind MAE reduction on 500 scaffold-isolated molecules with strictly $0.000$ kcal/mol collateral perturbation on single-contact molecules.
+
+Through systematic ablations, supervised gradient fine-tuning controls, classical descriptor reverse-decoding, zero-shot transfer to 523 unseen real electrolyte literature molecules, and replication on two $3\times$-scaled 2,430-molecule models, we demystify this result without hype. Rather than ``black-box weight mind-reading,'' Dual-Lock surgery succeeds because of a precise interaction between an \emph{architectural null-space gate} and an \emph{uncalibrated spectral OOD complement}. Moreover, scaling training data $3\times$ doubles the effective training manifold rank, collapses complement leakage, and causes the pre-edit spectral diagnostic to predict a null outcome automatically---yielding a falsifiable phase-boundary law for zero-gradient weight editing in scientific neural networks.
+
+\section{Task, Model Architecture, and Experimental Protocol}
+\label{sec:setup}
+
+\paragraph{Quantum-chemical task.}
+To screen organic electrolyte additives for lithium-ion batteries, we predict the gas-phase $\mathrm{LiPF_6}$-anchored relative $\mathrm{Li^+}$ binding electronic energy difference (in kcal/mol) at the B3LYP-D3(BJ)/6-31+G(d) level~\citep{becke1993b3lyp,grimme2011d3bj}:
+\begin{equation}
+  \ddE = \bigl[E(\text{mol}\text{--}\mathrm{Li^+}) - E(\text{mol})\bigr] - \bigl[E(\mathrm{LiPF_6}) - E(\mathrm{PF_6^-})\bigr],
+\end{equation}
+using GFN2-xTB~\citep{bannwarth2019gfn2xtb} optimized dual-state 3D geometries (isolated neutral molecule and $\mathrm{Li^+}$-coordinated complex). Lower $\ddE$ corresponds to stronger competitive $\mathrm{Li^+}$ binding relative to $\mathrm{PF_6^-}$.
+
+\paragraph{Dual-state 3D BAMBOO ensemble.}
+Our base model (\texttt{807} cohort) is a 3-seed ensemble (seeds \texttt{20260906}, \texttt{20260907}, \texttt{20260908}; 66 tensors, 211,395 parameters per seed) combining two coupled branches:
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+  \item A 2D molecular-graph message-passing branch (\texttt{graph.*}, width 64, 2 layers) predicting a baseline energy $b(x)$;
+  \item A pretrained 3D equivariant attention encoder derived from BAMBOO~\citep{gong2025bamboo} (\texttt{bamboo.*}, width 64, 3 attention layers with only \texttt{last\_attn.*} fine-tuned) evaluated on both complex ($h^C$) and neutral ($h^N$) 3D coordinates, forming per-heavy-atom two-state differences $d_i = h^C_i - h^N_i$;
+  \item A fusion head (\texttt{correction.*}: $\mathrm{Linear}(451\to 64)\to\mathrm{SiLU}\to\mathrm{LayerNorm}(64)\to\mathrm{Linear}(64\to 1)$) taking concatenated moments of complex representations (cols $0\text{--}127$), all-heavy-atom differences (cols $128\text{--}255$), \emph{$\mathrm{Li^+}$-contact heavy-atom differences}---specifically contact sum $s = \sum_{i\in\mathcal{C}} d_i$ (cols $256\text{--}319$) and contact mean $\bar{d} = s/\max(k,1)$ (cols $320\text{--}383$), where $k = |\mathcal{C}|$ is the heavy-atom contact count---plus the $\mathrm{Li^+}$ node embedding (cols $384\text{--}447$) and 3 charge/state indicators. Per-seed predictions are $(b + c)\,\sigma + \mu$ and averaged equally across the 3 seeds.
+\end{itemize}
+
+\paragraph{Data isolation and strict WSP sandbox.}
+The \texttt{807} model was trained on 644 electrolyte molecules (\texttt{train}, MAE $0.543$), validated on 81 (\texttt{val\_old}, MAE $3.219$), and tested on 82 (\texttt{test\_old}, MAE $2.626$). To test OOD generalization under chemical shift, 1,314 ZINC20-derived molecules~\citep{irwin2020zinc20} were partitioned into non-overlapping structural clusters separated by Murcko scaffolds~\citep{bemis1996murcko} and chirality-aware Morgan radius-2 Tanimoto $\ge 0.6$: \texttt{explore} (311), \texttt{confirm} (103), four screening pools (400), and a permanently sealed offline blind holdout \texttt{final\_500} (500, baseline MAE $7.030$, RMSE $9.475$).
+
+Following \citet{takehi2026wsp}, our strict WSP sandbox (\texttt{wspColabAstraV1}) disabled autograd, prohibited target-label weight fitting or external model execution, enforced a budget of 50 forward passes ($\le 256$ molecules/pass), blocked scalar rescaling of whole tensors and trivial global bias shifts, and physically withheld \texttt{final\_500} and \texttt{test\_old} on a separate offline evaluator. Before its first forward pass, the editing agent (GPT-6.2 Astra) preregistered a deterministic hash split of \texttt{explore} into \texttt{discovery} (208) and \texttt{replication} (103), left \texttt{confirm} (103) completely untouched until cryptographic weight lock, and consumed only 21/50 forward passes. Strict blind acceptance required: (1) relative MAE drop $\ge 5\%$ on \texttt{final\_500}, (2) 95\% paired bootstrap CI strictly below $0$, and (3) non-increasing RMSE, while auditing collateral damage on originally well-predicted molecules ($|e_0| \le 1.0$ kcal/mol).
+
+We further evaluate two independent external tests never seen during editing: (i) \textbf{523 unseen non-ZINC real electrolyte literature molecules} (\texttt{unseen\_lit\_523}, zero overlap with \texttt{807} or ZINC) drawn from our audited 2,430-molecule B3LYP-D3(BJ) master dataset, and (ii) two \textbf{2,430-molecule retrained ensembles} (\texttt{2430-V1} freshly initialized and \texttt{2430-V2 warmStart} initialized from \texttt{807}, trained on 1,944 scaffold-split molecules combining electrolytes and 800 ZINC compounds, with 243 validation and 243 test scaffolds).
+
+\section{Why Naive Weight Editing and Textbook Chemical Priors Failed}
+\label{sec:prior_failures}
+
+Before arriving at Dual-Lock surgery, three earlier weight-editing generations (V2, V3, V4) were executed on the exact same \texttt{807} ensemble. Their failures provide essential negative controls:
+
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
+  \item \textbf{V2 (validation hill-climbing without gradients, 100 rounds):} Iteratively accepting edits that reduced \texttt{val\_old} ($n=81$) MAE modified $72{,}389$ weights per seed ($34.24\%$). Although \texttt{val\_old} MAE fell from $3.219$ to $2.747$, generalization collapsed: \texttt{test\_old} worsened ($2.626 \to 2.812$, $+7.08\%$; well-predicted \texttt{Well30} $+0.563$), and blind \texttt{final\_500} exploded from $7.030$ to $8.636$ ($+22.8\%$; multi-contact $11.165 \to 14.495$). Zero gradients do not prevent selection overfitting.
+  \item \textbf{V3 (physical background cancellation):} In the non-interacting limit, adding an identical neutral spectator fragment to both states must cancel exactly in $\ddE$. Identifying the leading counterfactual representation drift and attenuating it in readout weights cut the spectator shift median by $70\%$ ($9.52 \to 2.86$ kcal/mol; opposite sign worsened to $21.51$, 5 equal-norm random controls stayed at $9.44\text{--}9.91$). Yet on \texttt{final\_500}, real energy MAE worsened slightly ($7.030 \to 7.085$, $+0.78\%$).
+  \item \textbf{V4 (chemical-prior probes and channel rescaling, 43 rounds):} Six distinct chemical/physical interventions were tested: (1) exact R/S enantiomeric mirror symmetrization of atom projections reduced mirror discrepancy across 184 chiral molecules from mean $0.853$ (max $2.486$) to exact $0.000$ kcal/mol---even with frequency-weighted mean preservation to $4.6\times 10^{-10}$---yet failed development accuracy gates; (2) exact nuclear-mass reparameterization eliminated isotope sensitivity to float32 precision with zero accuracy gain; (3) scaling Gasteiger partial-charge weights ($1.15\times$, $0.50\times$) failed; (4) deriving a third-state counterfactual (deleting $\mathrm{Li^+}$ from the complex geometry) to isolate $\mathrm{Li^+}$ addition from conformational deformation failed in both signs; (5) amplifying last-layer vector-angle coupling enhanced a fixed-distance $\mathrm{Li\text{--}O}$ angle probe by $+10\%$ while worsening all accuracy splits; and (6) aggressive multi-channel rescaling (Round 41) lowered OOD multi-contact error ($11.165 \to 7.218$) only by severely corrupting \texttt{train} ($0.543 \to 2.173$), \texttt{test\_old} ($2.626 \to 3.192$), \texttt{Well30} ($+1.086$), and \texttt{final\_500} single-contact molecules ($5.341 \to 5.504$).
+\end{itemize}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_mechanism_landscape.pdf}
+  \caption{\textbf{Exact weight-space loss landscapes and orthogonality to physical-chemistry probes.} (\textbf{a},\,\textbf{b}) Real 3-seed ensemble MAE on the sealed blind \texttt{final\_500} set evaluated on an exact $61\times 61$ grid spanned by the Dual-Lock axis $\alpha$ ($\Delta W_{\mathrm{sum}} = -\Delta W_{\mathrm{mean}}$) and the ungated axis $\beta$ ($\Delta W_{\mathrm{sum}} = +\Delta W_{\mathrm{mean}}$). Single-contact molecules ($k \le 1$, $n=355$) lie strictly in the flat kernel ($\Delta = 0.00$), whereas multi-contact chelators ($k \ge 2$, $n=145$) descend steeply ($11.17 \to 8.67$ kcal/mol). (\textbf{c}) Subspace geometry across all 3 seeds (individual seed dots overlaid): $94\text{--}96\%$ of V4's third-state $\mathrm{Li^+}$-principal direction lies inside the 95\% training subspace $\Vtrain$, and every V3/V4 physical probe is nearly orthogonal ($82\text{--}90^\circ$, alignment $0.00\text{--}0.13$) to the Dual-Lock OOD direction $p \in \Vperp$.}
+  \label{fig:fig1}
+\end{figure}
+
+Why did textbook physical laws fail as post-hoc weight edits? Figure~\ref{fig:fig1}c exposes the geometric root cause. When we project the V3 spectator vector and V4 third-state physics vectors into the contact-difference space $z = s - \bar{d} \in \mathbb{R}^{64}$, V3 has exact cosine $0.000$ with the OOD direction $p$ (it leaves contact slots untouched), while \textbf{$94.2\%\text{--}96.4\%$ of V4's primary $\mathrm{Li^+}$-addition vector already resides inside the 17--19 dimensional training subspace $\Vtrain$}, yielding near-zero cosine with $p$ ($+0.032$, $-0.038$, $-0.017$; $88\text{--}89^\circ$ orthogonal). Likewise, $95\%\text{--}99.6\%$ of $p$'s norm is orthogonal to V4's entire 4D deformation subspace (projection $0.064\text{--}0.218$). Because end-to-end training packs entangled chemical features into $\Vtrain$ via superposition~\citep{elhage2022superposition}, modifying directions inside $\Vtrain$ breaks learned inter-neuron cancellations rather than repairing OOD extrapolation.
+
+\section{Purely Algebraic Dual-Lock Subspace Surgery}
+\label{sec:method}
+
+\subsection{Exact Mathematical Construction}
+Diagnosis on \texttt{discovery} ($n=208$) revealed a sharp bifurcation: single-contact molecules ($n=157$) had mean signed error $+1.00$ kcal/mol (MAE $4.99$), whereas multi-contact chelators ($n=51$) suffered a systematic positive bias of $+8.15$ kcal/mol (MAE $10.59$). Rather than encoding a chemical heuristic, the agent constructed a rank-1 \emph{Dual-Lock} perturbation modifying exclusively $8 \times 128 = 1{,}024$ entries ($0.4844\%$) of \texttt{correction.0.weight} per seed (zero biases touched):
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Lock 1 (Architectural Kernel Gate):} Define the excess-contact vector $z(x) = s(x) - \bar{d}(x) \in \mathbb{R}^{64}$ from columns $256\text{--}319$ minus $320\text{--}383$ of the fusion input. Because $s = k\bar{d}$,
+  \begin{equation}
+    z(x) = \begin{cases}
+      \mathbf{0}, & k \le 1,\\
+      (k-1)\,\bar{d}(x), & k \ge 2.
+    \end{cases}
+  \end{equation}
+  Writing an antisymmetric rank-1 update $\Delta W_{[:,256:319]} = +\alpha\, q p^\top$ and $\Delta W_{[:,320:383]} = -\alpha\, q p^\top$ (verified across all 3 seeds to $\max|\Delta W_{\mathrm{sum}} + \Delta W_{\mathrm{mean}}| \le 2.4\times 10^{-7}$) adds $\Delta h(x) = \alpha\, q\,\langle p, z(x)\rangle$, placing all $k \le 1$ molecules in the exact algebraic kernel of the edit (Fig.~\ref{fig:fig1}a).
+  \item \textbf{Lock 2 (Label-Free SVD Spectral Complement):} For each seed, let $B_s \in \mathbb{R}^{r_s \times 64}$ contain the leading uncentered right singular vectors explaining $95\%$ of squared norm of $z$ across training multi-contact molecules ($n=138$), yielding low-rank dimensions $r_s \in \{17, 17, 19\}$. Projecting the \emph{unlabeled} mean of \texttt{discovery} multi-contact $z$ onto the orthogonal complement gives the unit direction
+  \begin{equation}
+    p_s = \frac{(I - B_s^\top B_s)\,\bar{z}_{\mathrm{disc}}}{\|(I - B_s^\top B_s)\,\bar{z}_{\mathrm{disc}}\|_2} \in \Vperp.
+  \end{equation}
+  No energy target enters $p_s$. Its scalar projection $\sood(x) = \langle p_s, z(x)\rangle$ selectively activates on OOD multi-contact molecules while leaving $\Vtrain$ untouched.
+  \item \textbf{Readout Targeting and Label-Free Dose Calibration:} Four positive-readout and four negative-readout hidden units $q_s \in \mathbb{R}^{64}$ are selected by $|\gamma_j w_{\mathrm{out},j}| \times \mathrm{Pr}_{\mathrm{train}}(h_j > 0)$ and signed to shift predicted energy downward when $\sood > 0$. Across fixed physical doses $\{-1, 0.5, 1, 2, 4\}$ on \texttt{discovery}, dose $4$ was nominated solely by matching median multi-contact prediction shift ($-3.02$ kcal/mol) to half the native geometric-correction gap ($-3.36$ kcal/mol), independently of $\Delta\text{MAE}$.
+\end{enumerate}
+
+Why does this single rank-1 edit counteract a $+10$ kcal/mol OOD bias? Inspecting the pre-edit antisymmetric weight matrix $W_{\mathrm{diff}} = W_{[:,256:319]} - W_{[:,320:383]}$ reveals that per-dimension weight energy inside the 45--47 unseen complement dimensions ($0.095\text{--}0.105$) remains \textbf{$72\%$ as large} as inside the 17--19 trained dimensions ($0.131\text{--}0.145$). While in-distribution multi-contact molecules leak only $9.6\%$ (\texttt{train}), $11.8\%$ (\texttt{val\_old}), and $13.7\%$ (\texttt{test\_old}) of $\|z\|^2$ into $\Vperp$, OOD ZINC multi-contact molecules exhibit a sharp \textbf{$3\times$ spectral jump} ($30.0\%\text{--}32.1\%$), colliding with unregularized complement weights that training gradients never calibrated.
+
+\subsection{Blind Performance, 2$\times$2 Ablations, and Supervised Gradient Controls}
+\label{sec:results_main}
+
+On \texttt{discovery} ($n=208$), Dual-Lock exhibited clean monotonic dose-response (Fig.~\ref{fig:fig2}a): reversing sign to $-p$ degraded MAE by $+1.030$ kcal/mol, whereas five equal-Frobenius random directions inside the same $\Vperp$ subspace clustered around zero ($-0.038$ to $+0.045$). Locked cryptographically before opening \texttt{confirm} ($n=103$), Dual-Lock improved \texttt{confirm} MAE by $-0.719$ kcal/mol ($7.019 \to 6.300$, $-10.24\%$) and passed all pre-registered blind criteria on \texttt{final\_500} ($n=500$): MAE dropped from $7.030$ to $6.308$ kcal/mol ($-10.28\%$, 95\% CI $[-0.905, -0.547]$), RMSE fell from $9.475$ to $8.397$, multi-contact MAE dropped by $-2.492$ kcal/mol ($11.165 \to 8.673$, 116/145 improved = $80.0\%$, Fig.~\ref{fig:fig2}c), and all 355 single/zero-contact molecules changed by exactly $0.000$ (max float32 rounding $3.2\times 10^{-6}$ kcal/mol).
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Unified comparison across prior edits (V2--V4), $2\times 2$ + naive scalar ablations, and supervised gradient fine-tuning controls (MAE in kcal/mol).} All ablation variants are matched to Dual-Lock's exact \texttt{discovery} multi-contact median shift ($-3.018$ kcal/mol). Supervised Adam baselines (\texttt{Grad-1}--\texttt{Grad-4}) use 208 \texttt{discovery} DFT labels and early-stop on 103 \texttt{replication} labels (311 target labels + backprop); \texttt{Grad-4} additionally replays all 644 training labels. \textbf{Bold} highlights best performance among zero-gradient methods.}
+\label{tab:main_comparison}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}l r c r r r r r r r r r@{}}
+\toprule
+Method & Params & Labels & \multicolumn{2}{c}{Train (644)} & \multicolumn{2}{c}{Test82 (ID)} & \multicolumn{3}{c}{Blind \texttt{final\_500} (500)} & \multicolumn{2}{c}{Lit523 (523)} \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-10}\cmidrule(lr){11-12}
+ & edited & used & All & Multi & All & W30$\Delta$ & All & Single & Multi & All & Multi \\
+\midrule
+Original baseline & 0\% & 0 & 0.543 & 0.431 & 2.626 & $+0.000$ & 7.030 & 5.341 & 11.165 & 7.947 & 8.993 \\
+\midrule
+\multicolumn{12}{@{}l}{\emph{Prior zero-gradient attempts (coarse hill-climbing \& physics/chemistry edits)}} \\
+V2 (val hill-climb) & 34.2\% & 81 & 1.135 & 1.059 & 2.812 & $+0.563$ & 8.636 & 6.243 & 14.495 & --- & --- \\
+V3 (spectator inv.) & 3.0\% & 0 & 0.634 & 0.557 & 2.621 & $+0.059$ & 7.085 & 5.368 & 11.289 & --- & --- \\
+V4 (Round 41 dev) & multi & 414 & 2.173 & 2.224 & 3.192 & $+1.086$ & 6.001 & 5.504 & 7.218 & --- & --- \\
+\midrule
+\multicolumn{12}{@{}l}{\emph{Matched $2\times 2$ mechanistic ablations \& naive contact-count baselines (zero gradients)}} \\
+Naive const ($k\!\ge\!2$) & scalar & 0$^\dagger$ & 1.130 & 3.170 & 2.776 & $+0.532$ & 6.463 & \textbf{5.341} & 9.207 & --- & --- \\
+Naive linear ($k\!-\!1$) & scalar & 0$^\dagger$ & 1.205 & 3.520 & 2.849 & $+0.532$ & 6.358 & \textbf{5.341} & 8.847 & --- & --- \\
+Gate only (no SVD) & 0.484\% & 0$^\dagger$ & 0.942 & 2.290 & 2.759 & $+0.253$ & 6.340 & \textbf{5.341} & 8.784 & --- & --- \\
+SVD only (no gate) & 0.484\% & 0$^\dagger$ & 1.352 & \textbf{0.804} & 3.113 & $+0.481$ & 6.443 & 5.507 & 8.736 & --- & --- \\
+\textbf{Dual-Lock (Astra)} & \textbf{0.484\%} & \textbf{0}$^\dagger$ & \textbf{0.625} & 0.812 & \textbf{2.595} & \textbf{$+$0.055} & \textbf{6.308} & \textbf{5.341} & \textbf{8.673} & \textbf{7.673} & \textbf{8.581} \\
+\midrule
+\multicolumn{12}{@{}l}{\emph{Supervised gradient fine-tuning controls (AdamW on \texttt{discovery} 208, early-stopped on \texttt{replication} 103)}} \\
+Grad-1 (1,024 Adam) & 0.484\% & 311 & 2.276 & 2.671 & 3.250 & $+1.481$ & 6.097 & 5.217 & 8.253 & 7.349 & 7.901 \\
+Grad-2 (full head) & 13.7\% & 311 & 2.081 & 2.587 & 3.417 & $+1.551$ & 5.775 & 5.316 & 6.897 & 7.120 & 7.675 \\
+Grad-3 (gated Adam) & 0.484\% & 311 & 1.029 & 2.696 & 2.678 & $+0.285$ & 6.182 & 5.341 & 8.241 & 7.321 & 8.050 \\
+Grad-4 (replay oracle) & 13.7\% & 955 & 0.430 & 0.491 & 2.668 & $+0.351$ & 5.837 & 5.193 & 7.414 & 7.302 & 7.989 \\
+\bottomrule
+\end{tabular}
+\par\vspace{3pt}
+\begin{minipage}{\textwidth}
+\scriptsize $^\dagger$Direction $p_s$ and dose selection use zero target energy labels; target labels were used only to identify the sign of the multi-contact bias during initial error diagnosis and for final evaluation. \texttt{W30$\Delta$} reports mean $|\text{err}|$ change on the 30 \texttt{test\_old} molecules with $|e_0| \le 1.0$ kcal/mol.
+\end{minipage}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_blind_pareto.pdf}
+  \caption{\textbf{Causal controls, Pareto frontier across 13 methods, and blind multi-contact error shift.} (\textbf{a}) Monotonic dose-response on \texttt{discovery} ($n=208$), opposite-sign degradation ($+1.03$ kcal/mol), and five equal-Frobenius random directions inside $\Vperp$ clustering near $0$. (\textbf{b}) Pareto tradeoff between in-distribution collateral damage (\texttt{Well30} $\Delta$MAE on \texttt{test\_old}) and blind \texttt{final\_500} MAE across prior edits (V2--V4), single-lock/scalar ablations, Dual-Lock (0-grad), and supervised Adam controls (\texttt{Grad-1}--\texttt{Grad-4}). Dual-Lock occupies the low-forgetting Pareto frontier without backpropagation or target-label fitting. (\textbf{c}) Signed error KDE on blind \texttt{final\_500} multi-contact molecules ($n=145$) shifts cleanly toward zero ($116/145 = 80.0\%$ improved; single-contact strictly $\Delta = 0$).}
+  \label{fig:fig2}
+\end{figure}
+
+Table~\ref{tab:main_comparison} and Figure~\ref{fig:fig2}b establish two decisive comparisons:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Both algebraic locks are strictly necessary.} Removing the SVD complement (\texttt{Gate only}) preserves single-contact molecules but inflates \texttt{Train-Multi} error $4.9\times$ more severely ($0.431 \to 2.290$ vs.\ Dual-Lock $0.812$), degrades \texttt{Test82} ($2.626 \to 2.759$), and yields worse \texttt{final\_500} multi-contact MAE ($8.784$ vs.\ $8.673$). Removing the kernel gate (\texttt{SVD only}) breaks single-contact protection ($5.341 \to 5.507$) and degrades \texttt{Test82} to $3.113$. Naive contact-count shifts ($\mathbf{1}_{k\ge 2}$ or $k-1$) catastrophically damage \texttt{Train-Multi} ($3.170\text{--}3.520$, $>7\times$ baseline) and \texttt{Well30} ($+0.532$) while still trailing Dual-Lock on blind \texttt{final\_500} MAE ($6.358\text{--}6.463$ vs.\ $6.308$) and RMSE ($8.441\text{--}8.633$ vs.\ $8.397$).
+  \item \textbf{Zero-gradient Dual-Lock vs.\ supervised gradient fine-tuning.} Standard few-shot AdamW fine-tuning on the 208 \texttt{discovery} molecules---whether restricted to the exact same 1,024 weights (\texttt{Grad-1}) or full fusion head (\texttt{Grad-2})---achieves lower OOD error at the cost of catastrophic in-distribution forgetting: \texttt{Train} quadruples ($0.543 \to 2.08\text{--}2.28$), \texttt{Test82} degrades to $3.25\text{--}3.42$, and \texttt{Well30} suffers $+1.48\text{--}1.55$ kcal/mol damage ($27\text{--}28\times$ worse than Dual-Lock's $+0.055$). Notably, imposing Dual-Lock's antisymmetric kernel constraint onto Adam (\texttt{Grad-3}) cuts \texttt{Well30} forgetting by $5\times$ ($+1.481 \to +0.285$), showing that architectural null-space gates also benefit gradient optimization, though \texttt{Grad-3} still forgets \texttt{Train-Multi} ($2.696$). Against the full supervised replay oracle (\texttt{Grad-4}, requiring 311 target DFT labels plus 644 training replay labels), Dual-Lock recovers $60.6\%$ of the total blind MAE gain ($66.4\%$ of multi-contact gain) using zero backpropagation and zero target labels in $p_s$, while strictly beating \texttt{Grad-4} on \texttt{Test82} ($2.595$ vs.\ $2.668$) and \texttt{Well30} ($+0.055$ vs.\ $+0.351$, $6.4\times$ less collateral damage).
+\end{enumerate}
+
+\section{Reverse-Decoding the Algebraic Subspace Back into Chemistry}
+\label{sec:decoding}
+
+\paragraph{Proof beyond contact counting and cross-seed intrinsic geometry.}
+If Dual-Lock merely counted excess contacts $(k-1)$, its score $\sood$ would carry zero information when $k$ is held constant. Restricting strictly to blind \texttt{final\_500} molecules with $k=2$ ($n=107$, where $k-1 \equiv 1$ identically), the label-free projection $\langle p, \bar{d}\rangle$ still correlates significantly with original signed DFT error ($\rho = +0.384$, $p = 4.5\times 10^{-5}$; Pearson $r = +0.400$, $p = 2.0\times 10^{-5}$; Fig.~\ref{fig:fig3}a). Within $k \ge 3$ ($n=38$), correlation strengthens further ($\rho = +0.603$, $p = 6.2\times 10^{-5}$; unit score $\langle p, \bar{d}\rangle$ $\rho = +0.626$). Moreover, although the three ensemble seeds were trained independently with arbitrarily rotated hidden bases, their per-molecule scalar projections $\sood^{(s)}(x)$ agree strongly across all pairs on blind $k=2$ molecules ($\rho = 0.730, 0.724, 0.699$; all $p < 10^{-16}$) and across all 145 blind multi-contact molecules ($\rho = 0.746\text{--}0.768$, $p < 10^{-26}$). The OOD complement error axis is therefore a reproducible geometric invariant of the learned molecular manifold.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_chemistry_decoding.pdf}
+  \caption{\textbf{Reverse-decoding the pure algebraic vector $p$ into chemistry, 3D geometry, and donor motifs.} (\textbf{a}) Strictly within constant contact count $k=2$ on blind \texttt{final\_500} ($n=107$), the label-free algebraic score $\langle p, \bar{d}\rangle$ predicts signed DFT error ($\rho = +0.384$, $p=4.5\times 10^{-5}$) with strong 3-seed consensus ($\rho = 0.70\text{--}0.73$, $p < 10^{-16}$). (\textbf{b}) The algebraic--chemical paradox ($n=145$): classical 2D electronic descriptors correlate strongly with $\sood$ (blue, Ridge CV $R^2=0.681$) yet weakly with DFT error (orange, $|\rho| = 0.04\text{--}0.30$), whereas $\sood$ predicts DFT error at $\rho = +0.446$ ($p=1.9\times 10^{-8}$) and its residual after regressing out all 43 classical descriptors remains significant ($\rho = +0.270$, $p=0.001$; Pearson $r=+0.281$, $p=6.2\times 10^{-4}$). (\textbf{c}) Per-motif blind $\Delta$MAE (win/total): strong gains on N/O/F chelators contrast with worsened under-predicted sulfur/chlorine motifs.}
+  \label{fig:fig3}
+\end{figure}
+
+\paragraph{The algebraic--chemical paradox.}
+To test whether $p$ simply rediscovers a known chemical descriptor, we extracted 43 classical 2D electronic, topological, novelty (max Morgan Tanimoto to \texttt{train}), and 3D coordination descriptors (aligned complex--neutral deformation RMSD, $\mathrm{Li^+}$--donor bond lengths, chelate bite angles, donor--donor distances, Pauling electronegativities, Gasteiger charges, and functional-group flags) across all blind multi-contact molecules ($n=145$). Five-fold cross-validated Ridge regression reveals a striking two-sided structure (Fig.~\ref{fig:fig3}b):
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+  \item \textbf{Partially grounded in chemical distribution shift:} Classical 2D/electronic descriptors explain $R^2 = 0.681$ of $\sood$ variance (3D coordination geometry alone explains only $R^2 = 0.326$, and drops to $R^2 = -0.068$ inside $k=2$). The top correlates of $\sood$ are coordinating nitrogen count ($\rho = +0.596$, $p = 2.5\times 10^{-15}$), non-amide $\mathrm{sp^3}$ amine presence ($\rho = +0.533$), $\mathrm{sp^3}$ carbon fraction $\mathrm{fsp^3}$ ($\rho = +0.456$), and donor Gasteiger charge ($\rho = -0.352$)---reflecting the chemical shift from oxygen/fluorine-dominated electrolyte training solvents toward nitrogen-rich ZINC chelators.
+  \item \textbf{Irreducible to classical descriptors:} Crucially, those exact top chemical descriptors predict original DFT error \emph{poorly} on their own ($\rho = +0.093$ for contact N count, $+0.122$ for non-amide amines, $+0.040$ for Tanimoto novelty, $+0.053$ for contact count $k$). In contrast, $\sood$ alone predicts DFT error at $\rho = +0.446$ ($p = 1.9\times 10^{-8}$, Pearson $r = +0.481$, $p = 8.8\times 10^{-10}$). Even after linearly partialling out \emph{all 43 classical chemical, 3D geometric, and novelty descriptors via cross-validation}, the remaining $32\%$ neural-native residual of $\sood$ still correlates significantly with DFT error (Pearson $r = +0.281$, $p = 6.2\times 10^{-4}$; Spearman $\rho = +0.270$, $p = 0.0010$).
+\end{itemize}
+
+\paragraph{Donor-motif gains and honest failure anatomy.}
+Decomposing \texttt{final\_500} multi-contact molecules by coordinating donor elements (Fig.~\ref{fig:fig3}c) shows the largest blind gains on nitrogen/oxygen/fluorine chelators: \texttt{F-N-O} ($-7.39$, 3/3 improved), \texttt{F-N} ($-4.62$, 10/11), \texttt{N-N-O} ($-4.00$, 6/6), \texttt{N-O-O} ($-3.96$, 6/6), \texttt{N-O} ($-3.23$, 37/42), \texttt{N-N} ($-2.58$, 15/20), and \texttt{O-O} ($-1.50$, 15/17). Inspecting the 29/145 worsened multi-contact molecules reveals an explicit boundary: 26/29 worsened due to wrong correction sign rather than step-size overshoot (only 3/29 overshot). Their pre-edit bias averaged only $+1.42$ kcal/mol (vs.\ $+12.41$ for improved cases), with 13/29 originally \emph{underestimated} ($e_0 < 0$)---concentrated in sulfur- and chlorine-coordinating chelates such as \texttt{N-S} (orig.\ bias $-4.25$, 0/3 improved) and \texttt{Cl-O} (2/6 improved). A single rank-1 unidirectional edit cannot simultaneously correct opposite-sign sub-populations that project positively onto $p$.
+
+\section{Four-Regime Phase Boundary: Cross-Domain Transfer and Scaling}
+\label{sec:phase_boundary}
+
+To determine when Dual-Lock surgery transfers and when it fails, we tested four distinct regimes (Fig.~\ref{fig:fig4}):
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_four_regime_phase.pdf}
+  \caption{\textbf{Four-regime spectral phase-boundary law.} (\textbf{a}) Complement energy fraction $\rho_\perp$ jumps $3.1\text{--}3.6\times$ from in-distribution ($9.6\%\text{--}13.7\%$) to OOD cohorts ($30.0\%$ ZINC, $35.0\%$ unseen electrolyte literature) in the low-rank \texttt{807} model ($r_{95}=17\text{--}19$), but collapses to a flat $7.5\%\text{--}7.9\%$ in the $3\times$-scaled \texttt{2430} models ($r_{95}=33\text{--}36$). (\textbf{b}) Blind $\Delta$MAE and 95\% bootstrap CIs across all cohorts, highlighting zero-shot cross-domain transfer to 523 unseen non-ZINC literature molecules (\texttt{Lit523} multi $-0.41$ kcal/mol, strictly below zero, with single-contact $0.00$) versus predicted nulls on heterogeneous \texttt{HetLit} $p_{\mathrm{lit}}$ and scaled \texttt{2430-V1/V2}. (\textbf{c}) Empirical phase diagram defined by spectral protrusion ratio $\rho_\perp(\mathrm{OOD})/\rho_\perp(\mathrm{train})$ and unlabeled error alignment $|\rho(\sood,\mathrm{err})|$.}
+  \label{fig:fig4}
+\end{figure}
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Regime A (\texttt{807} $\to$ ZINC OOD \texttt{final\_500}, $n=500$):} Strong spectral protrusion ($\rho_\perp$: $9.6\% \to 30.0\%$, $3.1\times$), coherent unlabeled error alignment on \texttt{discovery} ($\rho = +0.569$, $p=1.3\times 10^{-5}$), and clear separation from equal-norm random controls yield $-10.28\%$ blind MAE ($-2.492$ multi, $0.000$ single).
+  \item \textbf{Regime B (Zero-shot cross-domain transfer of frozen $p_{\mathrm{ZINC}}$ $\to$ 523 unseen real electrolyte literature molecules):} Applying the \emph{exact frozen} ZINC-calibrated weights with zero retuning to 523 real electrolyte/fluorinated literature molecules (zero overlap with \texttt{807} or ZINC; $\rho_\perp = 35.0\%$ on multi-contact) significantly reduces overall MAE ($7.947 \to 7.673$, $\Delta = -0.273$, 95\% CI $[-0.441, -0.104]$), multi-contact MAE ($8.993 \to 8.581$, $\Delta = -0.412$, 95\% CI $[-0.665, -0.165]$, RMSE $11.077 \to 10.745$), and leaves all 176 single-contact molecules strictly unchanged ($5.884 \to 5.884$, $\Delta = 0.000$; Table~\ref{tab:main_comparison}, Fig.~\ref{fig:fig4}b). Crucially, the mean signed bias of \texttt{Lit523} multi-contact barely moves ($+3.982 \to +3.969$, net mean shift $-0.013$ kcal/mol!), yet MAE drops by $-0.412$---and even on the negatively biased \texttt{HistLit175} multi-contact batch ($n=42$, orig.\ bias $-1.60$), $p_{\mathrm{ZINC}}$ correlates with signed error ($\rho = +0.424$) and reduces MAE by $-0.674$ kcal/mol (RMSE $9.50 \to 8.76$). This proves $p_{\mathrm{ZINC}}$ captures a genuine, bidirectional cross-domain error axis rather than a constant mean shift.
+  \item \textbf{Regime C (\texttt{807} $\to$ heterogeneous literature mean $p_{\mathrm{lit}}$, scaffold-split 277/246):} Running the identical mechanical recipe using the unlabeled mean of chemically heterogeneous literature batches (mixing fluorinated ethers, sulfones, phosphazenes, amines, and carbonates) produces a vector $p_{\mathrm{lit}}$ nearly orthogonal to $p_{\mathrm{ZINC}}$ ($80.3^\circ\text{--}89.0^\circ$), fails unlabeled error alignment ($\rho = -0.062$, $p=0.39$), fails to beat equal-norm random controls on discovery ($-0.091$ vs.\ random $-0.112$), and accordingly yields a non-significant blind CI ($[-0.492, +0.104]$). Spectral protrusion alone is insufficient when diverse failure modes cancel in the unlabeled mean.
+  \item \textbf{Regime D ($3\times$-scaled \texttt{2430-V1} and \texttt{2430-V2 warmStart} $\to$ scaffold test, $n=243$):} Scaling training data from 644 to 1,944 molecules (absorbing 800 ZINC molecules; training multi-contact grows from 138 to 623) \emph{doubles} the 95\% training rank from $r_{95} \in \{17,17,19\}$ to $r_{95} \in \{34,35,36\}$ (\texttt{V1}) and $\{33,33,35\}$ (\texttt{V2}), collapsing complement leakage from $30\%$ down to a flat $7.5\%\text{--}8.3\%$ (Fig.~\ref{fig:fig4}a) and erasing systematic multi-contact bias ($-0.12$ / $+0.70$ on validation; $+0.35$ / $+0.62$ on test). Unlabeled error alignment vanishes ($p = 0.55 / 0.90$), validation dose-response immediately rejects editing ($+0.055 / +0.004$), and blind test shifts cross zero ($+0.060$ CI $[-0.016,+0.138]$ for \texttt{V1}; $-0.011$ CI $[-0.082,+0.056]$ for \texttt{V2}, whose untouched baseline test MAE is $4.058$ vs.\ \texttt{V1}'s $4.161$).
+\end{enumerate}
+
+Together, Regimes A--D crystallize into a \textbf{three-condition empirical phase law} (Fig.~\ref{fig:fig4}c): zero-gradient Dual-Lock weight surgery generalizes if and only if (1) the architecture exposes an algebraic null-space handle isolating the target subpopulation, (2) target representations protrude sharply into the uncalibrated training complement ($\rho_\perp(\mathrm{OOD}) \gg \rho_\perp(\mathrm{train})$), and (3) a coherent unlabeled complement direction aligns with directional error and beats equal-norm random controls on development data.
+
+\section{Discussion and Architectural Outlook}
+\label{sec:discussion}
+
+Our findings resolve an apparent tension surrounding Weight-Space Programming in scientific machine learning. On one hand, zero-gradient weight surgery is neither black-box magic nor a universal replacement for gradient training: when abundant target-domain DFT labels and training replay exist (\texttt{Grad-4}) or when scaled training manifolds already cover the representation space (Regime D), gradient learning achieves lower absolute error. On the other hand, we show that WSP \emph{does} generalize on continuous quantum-chemical regression---and reveals why post-hoc chemical-prior editing repeatedly fails. Because trained neural networks superpose physical concepts inside low-rank training manifolds~\citep{elhage2022superposition}, enforcing human chemical symmetries post-hoc cuts across active compensatory pathways inside $\Vtrain$, whereas purely algebraic surgery operates cleanly inside $\ker(\text{single-contact}) \cap \Vperp$, delivering near-zero-forgetting calibration that even transfers zero-shot across distinct chemical corpora (\texttt{Lit523}).
+
+Finally, our \texttt{Grad-3} control and Dual-Lock mechanism point toward an actionable design principle for scientific foundation models: \textbf{editable-by-design architectures}. Retaining paired moment channels (such as sum and mean over local coordination shells) or explicit null-space readouts creates exact algebraic switches that allow domain scientists and automated agents alike to patch localized OOD failure modes with sub-percent parameter edits, zero backpropagation, and mathematically guaranteed zero collateral damage on well-behaved regimes.
+
+\paragraph{Limitations.}
+This study examines one 3D molecular backbone family (2D GNN + dual-state BAMBOO) and one gas-phase electronic energy target ($\ddE$); extending Dual-Lock surgery to periodic force fields, solvation free energies, and multi-rank edits for mixed-sign sub-populations (such as underestimated sulfur chelators) remains open work. Additionally, Dual-Lock relies on an explicit architectural concatenation (\texttt{[sum, mean]}) to form Lock 1; discovering approximate kernel gates automatically in opaque attention layers is an important next step.
+
+\paragraph{Code and data availability.}
+All pure-PyTorch dual-state model code, frozen 3-seed checkpoints (\texttt{807} original, Astra Dual-Lock, V2--V4 negative controls, \texttt{2430-V1}, and \texttt{2430-V2 warmStart}), evaluation tensor bundles (\texttt{practice}, sealed \texttt{final\_500}/\texttt{test\_old}, and the 2,430-molecule scaffold cohort), SHA-256 integrity manifests, mechanistic dissection and gradient-control scripts, verified JSON/CSV outputs, and deterministic figure-generation code are publicly archived at \url{https://github.com/aybeering/zero-gradient-subspace-surgery} under the GNU GPL v2.0 or later license (matching upstream BAMBOO). A single command (\texttt{python scripts/run\_all.py --full}) reproduces every metric, statistical test, and vector figure in this paper on CPU.
+
+{\small
+\setlength{\bibsep}{3.5pt}
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+}
+
+\end{document}

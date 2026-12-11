@@ -1,0 +1,18 @@
+{
+  "group": "pairedStatePartial",
+  "model": {
+    "hiddenDim": 64,
+    "numLayers": 2,
+    "dropout": 0.1
+  },
+  "seeds_807": [
+    20260906,
+    20260907,
+    20260908
+  ],
+  "seeds_2430": [
+    20261105,
+    20261106,
+    20261107
+  ]
+}

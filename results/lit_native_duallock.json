@@ -1,0 +1,151 @@
+{
+  "n_total_unseen_lit": 523,
+  "n_disc": 277,
+  "n_blind": 246,
+  "disc_multi_orig_bias": 2.8966893999864296,
+  "angles_p_zinc_vs_p_lit": {
+    "20260906": {
+      "cos_p_zinc_vs_p_lit": 0.017219049374085665,
+      "angle_deg": 89.01337238440654
+    },
+    "20260907": {
+      "cos_p_zinc_vs_p_lit": 0.16777311378647747,
+      "angle_deg": 80.34163164949679
+    },
+    "20260908": {
+      "cos_p_zinc_vs_p_lit": 0.03321005791972648,
+      "angle_deg": 88.09685390194063
+    }
+  },
+  "unlabeled_score_vs_err": {
+    "disc_multi_spearman": -0.0624081913359329,
+    "disc_multi_p": 0.38857139694906256,
+    "blind_multi_spearman": 0.04304525329193261,
+    "blind_multi_p": 0.5960625665116986
+  },
+  "dose_response_disc": [
+    {
+      "dose": -1.0,
+      "disc_all_dmae": 0.0898912042428551,
+      "disc_multi_dmae": 0.12901483243955353,
+      "disc_multi_med_move": 0.7887169176400306
+    },
+    {
+      "dose": 0.5,
+      "disc_all_dmae": -0.014296675179572099,
+      "disc_multi_dmae": -0.0205190609938441,
+      "disc_multi_med_move": -0.3910807274597232
+    },
+    {
+      "dose": 1.0,
+      "disc_all_dmae": -0.03510601379699112,
+      "disc_multi_dmae": -0.05038527932274525,
+      "disc_multi_med_move": -0.7500622144245028
+    },
+    {
+      "dose": 2.0,
+      "disc_all_dmae": -0.09142206940278912,
+      "disc_multi_dmae": -0.13121197929739217,
+      "disc_multi_med_move": -1.439849477426236
+    },
+    {
+      "dose": 4.0,
+      "disc_all_dmae": -0.06951971056160795,
+      "disc_multi_dmae": -0.09977695429697153,
+      "disc_multi_med_move": -2.4981642604585943
+    }
+  ],
+  "nominated_dose": 2.0,
+  "disc_reverse_dmae": 0.28829286252898295,
+  "disc_random5_dmae": [
+    0.016400537018636783,
+    -0.05317547874205007,
+    -0.09591617397691633,
+    -0.11189090771986708,
+    -0.02617782418141242
+  ],
+  "eval_lit_disc": {
+    "n": 277,
+    "orig_mae": 8.267479480061779,
+    "edit_mae": 8.17605741065899,
+    "delta_mae": -0.09142206940278912,
+    "rel_pct": -1.1058034026363979,
+    "ci95": [
+      -0.36173204079871446,
+      0.17882131002303553
+    ],
+    "orig_rmse": 10.42291608940373,
+    "edit_rmse": 10.532336865190185,
+    "single_n": 84,
+    "single_dmae": -1.4525903527636989e-08,
+    "multi_n": 193,
+    "multi_orig_mae": 9.084546794193537,
+    "multi_edit_mae": 8.953334814896147,
+    "multi_dmae": -0.13121197929739217,
+    "multi_improved": 112,
+    "multi_worsened": 81
+  },
+  "eval_lit_blind": {
+    "n": 246,
+    "orig_mae": 7.585354164871557,
+    "edit_mae": 7.389299777620517,
+    "delta_mae": -0.19605438725104068,
+    "rel_pct": -2.584643814773815,
+    "ci95": [
+      -0.4919804770139999,
+      0.10374475265370875
+    ],
+    "orig_rmse": 9.750270130203878,
+    "edit_rmse": 9.478902577903241,
+    "single_n": 92,
+    "single_dmae": 1.5944037757697555e-07,
+    "multi_n": 154,
+    "multi_orig_mae": 8.878366924895534,
+    "multi_edit_mae": 8.565189042218451,
+    "multi_dmae": -0.31317788267708274,
+    "multi_improved": 98,
+    "multi_worsened": 56
+  },
+  "eval_train_644": {
+    "n": 644,
+    "orig_mae": 0.5432664240242221,
+    "edit_mae": 0.5541471783713102,
+    "delta_mae": 0.010880754347088128,
+    "rel_pct": 2.0028394662216416,
+    "ci95": [
+      0.0004674883999163932,
+      0.02156481882644286
+    ],
+    "orig_rmse": 0.8323704233252758,
+    "edit_rmse": 0.8445278843033024,
+    "single_n": 506,
+    "single_dmae": -4.64155723079335e-10,
+    "multi_n": 138,
+    "multi_orig_mae": 0.4311327293195638,
+    "multi_edit_mae": 0.4819095846412127,
+    "multi_dmae": 0.05077685532164892,
+    "multi_improved": 65,
+    "multi_worsened": 73
+  },
+  "eval_test_old_82": {
+    "n": 82,
+    "orig_mae": 2.625659931752111,
+    "edit_mae": 2.682769421596388,
+    "delta_mae": 0.05710948984427666,
+    "rel_pct": 2.1750527992468287,
+    "ci95": [
+      0.0013707916809707747,
+      0.12719569865301447
+    ],
+    "orig_rmse": 3.770064545335544,
+    "edit_rmse": 3.8693313053111,
+    "single_n": 68,
+    "single_dmae": -1.5194974042408241e-07,
+    "multi_n": 14,
+    "multi_orig_mae": 2.837335872088953,
+    "multi_edit_mae": 3.1718350506470268,
+    "multi_dmae": 0.33449917855807393,
+    "multi_improved": 4,
+    "multi_worsened": 10
+  }
+}

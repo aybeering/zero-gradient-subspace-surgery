@@ -1,0 +1,974 @@
+[
+  {
+    "entityId": "7cc6ecfc4117e2735a0fa92a3983e2b423f3faaacc165ab65fd9fab1db0ab358",
+    "targetKcalMol": 79.14308559741949
+  },
+  {
+    "entityId": "e973a6ec9976f4c5092867df7a110fa0e9fee749d7a328f95674729977cf4ad8",
+    "targetKcalMol": 76.9759044452694
+  },
+  {
+    "entityId": "e8c74ffa98ebda960022870e3e43682bb2a08a9dc17e025fe4db42011277e0bb",
+    "targetKcalMol": 81.37468059698767
+  },
+  {
+    "entityId": "67964136b2371052c2a8b0fbc2f2fd25dc46a6075faabe41ab899acb330fcc00",
+    "targetKcalMol": 70.90602412855333
+  },
+  {
+    "entityId": "378fb21d37c9dcee06d09eb7f9fc7d3b4ee892b7b0aff67eac50ff212cc113a9",
+    "targetKcalMol": 93.72176032050993
+  },
+  {
+    "entityId": "963dc6b788d38128352330dae1bda4f2cce4b1f5b23a38c69e98b3805972d1cb",
+    "targetKcalMol": 91.78070534493327
+  },
+  {
+    "entityId": "c59aa3f9d0c5bd061655e3366b16156d4169db9a33bbebead8f864a5d3d39ee2",
+    "targetKcalMol": 90.43638677865147
+  },
+  {
+    "entityId": "270c6d0776914586076e4b02e3c5ad36aa00440792e09db7fd27e725f8bb4083",
+    "targetKcalMol": 95.97040851758175
+  },
+  {
+    "entityId": "9f34333dc82f8ef088a5e402f7db0bf4ef0985944edce5f80092c9452f4f88f0",
+    "targetKcalMol": 97.09758496044287
+  },
+  {
+    "entityId": "9fdcbd62a87f2930a68f411d87bc09599ea25f6c664a79fb4cb1d8cba71a2f66",
+    "targetKcalMol": 98.81605103046786
+  },
+  {
+    "entityId": "0ab5796cfac925f997320ed06d057de69d7b76df162be8c3516ad2e634a99d80",
+    "targetKcalMol": 90.55562738397202
+  },
+  {
+    "entityId": "98bc6f38bcf420232dd3e5426aea24d05d4628be3a28c3ade741f5fab11857da",
+    "targetKcalMol": 91.10527987502883
+  },
+  {
+    "entityId": "70b74d0636b01ffe7ed595e49624f21fae3b9602dd40653a3e008f943a4088ee",
+    "targetKcalMol": 90.75571756485897
+  },
+  {
+    "entityId": "1286b1aa09f84c14d923841698ec54627b5891c4c3459f727532bb9fbedddbfc",
+    "targetKcalMol": 51.41010108082173
+  },
+  {
+    "entityId": "12fe20efbb27db43be69c4c486a1070c4adc0095d0b3f30842d8f7e0967af00f",
+    "targetKcalMol": 75.46970537746711
+  },
+  {
+    "entityId": "597101fd69668045e38a08ea9b93b46b4e318b52639f74580c0d13cdf8544c6c",
+    "targetKcalMol": 95.33262671349075
+  },
+  {
+    "entityId": "c2f28021d1d791d9fd612e1c2abc60c68c754c7313ffc479e5c488cf21cd17ab",
+    "targetKcalMol": 30.979584875406545
+  },
+  {
+    "entityId": "48decf50a82e41a20a005a4d2800d75201a8a6bffc448c02cd3cf30e14089977",
+    "targetKcalMol": 91.60461740134815
+  },
+  {
+    "entityId": "be99343b3364f7c01b4fb22bc13ccfe574d1c866140a4c2c9d8f002d8780c8fb",
+    "targetKcalMol": 91.66634299825182
+  },
+  {
+    "entityId": "10f347cd1aa32af7e20b2f99c27382acbb7ee22cbba849c36ac98803dad50be6",
+    "targetKcalMol": 80.73487444737566
+  },
+  {
+    "entityId": "18e03a2e81ebab29fdbaf8f56adcbeded6d7aa7d13442ff94093381984de4a46",
+    "targetKcalMol": 85.6136470285237
+  },
+  {
+    "entityId": "52ff7ee242c83cd90479a2fbf8281300fbb827685488c69c2f38f3ea0e6bf669",
+    "targetKcalMol": 83.62284184675627
+  },
+  {
+    "entityId": "9b74df8f99674c64f300f796cd80dfcaf7a83fe6570174c5e14f0bc0f3e87771",
+    "targetKcalMol": 86.38225200773468
+  },
+  {
+    "entityId": "20f558fffcd2977f29fb72a452cf3b5483c676f057c2b14beeca4dfdb6eab0ec",
+    "targetKcalMol": 76.00523451276695
+  },
+  {
+    "entityId": "02d26d12d22e634cad1d85e900874bd5c4472fe4eb2ced4a637e232f567553c1",
+    "targetKcalMol": 83.08239868479814
+  },
+  {
+    "entityId": "37e6db50b7846aab5f99f3eba7fb6126d3135a9254d5290aa854315089693f0c",
+    "targetKcalMol": 82.8701348200184
+  },
+  {
+    "entityId": "04c49be8770ffd1b9eb9072f5a02de2d21fa934ffa2fc184a11d94c9ed9424a6",
+    "targetKcalMol": 83.69894556820782
+  },
+  {
+    "entityId": "8d4cee97c285ec7888cef9a7da3a724814507957cc569a336441ceaa83a1c31a",
+    "targetKcalMol": 57.24111364108103
+  },
+  {
+    "entityId": "7d7cf5aba8eaa1ff3556e1da24f16b0e23f828a6a4d2388d683bc1f9a9a48134",
+    "targetKcalMol": 90.19835047223023
+  },
+  {
+    "entityId": "d5aa1f2693fd7dcd258e8258f6928eff3c14dd3cb1a54d9f5a86930ee7eb0a91",
+    "targetKcalMol": 83.14698195980236
+  },
+  {
+    "entityId": "b230390af5df5945097dcbd59561f67648e1f8ca655ba3466c567c36322feaad",
+    "targetKcalMol": 95.68775252267551
+  },
+  {
+    "entityId": "bdfbaa7836403bf13a054a62cf9b55772ae75a321b0b8d0c7cd86637165a53eb",
+    "targetKcalMol": 64.50710859165702
+  },
+  {
+    "entityId": "fd1601011c931650d8cc626c4bdad27e200a5590483ca3de060571bead8f98e4",
+    "targetKcalMol": 72.68332674188332
+  },
+  {
+    "entityId": "7ce7e4ae8aa9d5fa428d9a2f089c115e04f80365af0696e42273347f98f68cd3",
+    "targetKcalMol": 39.949054694409824
+  },
+  {
+    "entityId": "f97e9cbdf4de3c78f1d5fb90b0e440d029261e94703609c7f18f77ae5a0d381c",
+    "targetKcalMol": 57.84230536796622
+  },
+  {
+    "entityId": "8403744b9035aedfac851178ccc1ba339979aece2cb16a8db18487274973cac1",
+    "targetKcalMol": 71.09519501713112
+  },
+  {
+    "entityId": "e57f3049b5938c68d79053a16cf7116f923485609b5d5837908af31b1068c605",
+    "targetKcalMol": 75.9484687507993
+  },
+  {
+    "entityId": "24272828365f4df86730985e9674d940e0f29e86036db435e25a3a83d8f2dc86",
+    "targetKcalMol": 60.13421406817906
+  },
+  {
+    "entityId": "267181c30cf3bbf6cf172448405a2d35a44c323393e55251d11f54bd5db0b840",
+    "targetKcalMol": 51.05223493792255
+  },
+  {
+    "entityId": "4546c8c4fc5086836d92a73eb89f22ab64970be179a9eb31c2ded0929da0af9e",
+    "targetKcalMol": 85.62066070186393
+  },
+  {
+    "entityId": "ced9e621aac82395de1b2595cee0be10af363d77b99ac428af9065b6178080dc",
+    "targetKcalMol": 82.18651470394798
+  },
+  {
+    "entityId": "3095b8b179f55abecaf9ee3deb3df4e173f4db7eaa9d5e5fc1c4d89d85db19b7",
+    "targetKcalMol": 65.5288916808513
+  },
+  {
+    "entityId": "227479cb02233ab42ae7e6e84a742b3e5986f7300bd66ef261b5fca0c902db50",
+    "targetKcalMol": 69.21776573702573
+  },
+  {
+    "entityId": "b16f0c8aa399e819a7c9dc2481edae9b376282396e4cd562652ac52a5fd2ec92",
+    "targetKcalMol": 94.62662835444189
+  },
+  {
+    "entityId": "a6aec96421fdeb33399c92cfd00d424bea3ea78ca6ce5455c51f87555cdd78d6",
+    "targetKcalMol": 62.34238915910646
+  },
+  {
+    "entityId": "d79009600387a01c212e7ef2fea7cc34eff3471e51710775e5f208724be5e705",
+    "targetKcalMol": 69.05691623372604
+  },
+  {
+    "entityId": "34913eda1adc42c239bd71ad6d0082ad0923105604d26c578c832f3ed4929ef1",
+    "targetKcalMol": 67.68217475304755
+  },
+  {
+    "entityId": "437adb3de31159952ebaae37d8a43b34d4e8e35eafcd08089fd3cef12d19745d",
+    "targetKcalMol": 71.37456600000951
+  },
+  {
+    "entityId": "3b85ab18a19b09ecc7666789c2123c2b3608a239d4c2ed9b66c18d18eafd0571",
+    "targetKcalMol": 76.50168863315594
+  },
+  {
+    "entityId": "785b94c838e40f5c5f808695f15ba9df99a878851ba62466a57b4bb8ea17af48",
+    "targetKcalMol": 89.50545576619606
+  },
+  {
+    "entityId": "b01cf9ead5eab364bf0fc1f53fbb1cece3a31fd2e4848af59643007f0d8cca1a",
+    "targetKcalMol": 95.71936519493738
+  },
+  {
+    "entityId": "e7fd568ae02e8c0da0523aa4dec366e1349cf6f695298463b8ade0e7bc6c3302",
+    "targetKcalMol": 90.9819077472921
+  },
+  {
+    "entityId": "ac5a982ee12552137257fd2b1553b94c478a7f4038afe6a650e6d41c2cba29f9",
+    "targetKcalMol": 84.48457487954238
+  },
+  {
+    "entityId": "64863aa43142bf865540771b0e3464ed7e795289d1716064d9abb54bdbbb7a1d",
+    "targetKcalMol": 87.31272117324988
+  },
+  {
+    "entityId": "afb1bbf55915bb81ca259a765ad7e58e5eb034fd87d587e83bbde86687cdab4c",
+    "targetKcalMol": 91.70415169909575
+  },
+  {
+    "entityId": "7c4a280c0227fbb3a6751a41281da7c4cf483f83bdb91231f5cc1c0c99c4d1e2",
+    "targetKcalMol": 105.14666153365033
+  },
+  {
+    "entityId": "8f1a5d9b9abed3dcde618f81163275a5b2dffedbd3240be02c1529ab5cbaacde",
+    "targetKcalMol": 89.28678063718507
+  },
+  {
+    "entityId": "e6c00e5cd5dff5dbe9dbba84b42f0d38a4f9447e976b9d769d504ce30f4d4e56",
+    "targetKcalMol": 76.79410553800426
+  },
+  {
+    "entityId": "fc0378888443260e9894090bd3948b3ac640a6c6061acca9de1dbf83a8a44b88",
+    "targetKcalMol": 102.62790690361908
+  },
+  {
+    "entityId": "380f80560b772638b7404016936f0ed76175226bc916458268900726652a1e29",
+    "targetKcalMol": 66.38772310983859
+  },
+  {
+    "entityId": "271af6aac004f56dcfb5034e6e63121ac798e443be55ad61ee113b6542c973e2",
+    "targetKcalMol": 79.9028483406164
+  },
+  {
+    "entityId": "b627effa9d2835ead844e8aeeb956d04b3405cbd841224310b750838ade9cdec",
+    "targetKcalMol": 53.72785124870097
+  },
+  {
+    "entityId": "c91419a061824fcf0195bba9f72f932f6f28dcae988002853eee58bdfca4d08f",
+    "targetKcalMol": 70.24176079726658
+  },
+  {
+    "entityId": "0ad6427b8184e31be138049185bf4db87caa31832978c8d3209c2b1315424566",
+    "targetKcalMol": 76.81632941350108
+  },
+  {
+    "entityId": "1eb825ddea38d07b940582fd75583081a3cab736df03c4929f20bee20ad276d8",
+    "targetKcalMol": 91.11867469214303
+  },
+  {
+    "entityId": "2d380c1d18fe445fa617c28f52b1132704fd49ed9e033686cc9a55ff0eb2e0ec",
+    "targetKcalMol": 86.43171857950256
+  },
+  {
+    "entityId": "da85868e2e9e18606c8a45eaf161d7d01cb566a2d45741f61993b96ed1509d25",
+    "targetKcalMol": 92.85676298350518
+  },
+  {
+    "entityId": "99b025d02293da15e3f47d01b31c870bb6cd3021bfcc680b7166ad85d780ffdb",
+    "targetKcalMol": 87.77672238616015
+  },
+  {
+    "entityId": "204d19f16335e7ca39b6eeedd88414290c79ec95e6dc5502204215d60cc651bf",
+    "targetKcalMol": 99.83941042341394
+  },
+  {
+    "entityId": "118c75bfdeef1f67404f06634c333ef80500e239cdd026cfd60eb1215def9cc4",
+    "targetKcalMol": 95.39180022938672
+  },
+  {
+    "entityId": "5d71750266b584c4e3534e37df38383fbcec8f451c9f45b42b5707d63a7ae674",
+    "targetKcalMol": 67.3859890263484
+  },
+  {
+    "entityId": "03672f3284270a90ec9cb87360e63831ed2ebc28cf718dd6db6188665b0ed8df",
+    "targetKcalMol": 93.94744347544201
+  },
+  {
+    "entityId": "0ed9faf608324668fa51f2158d082e794ff883a494fbdef238d50fb5e76beb8f",
+    "targetKcalMol": 77.69644470889034
+  },
+  {
+    "entityId": "8f678757bb4b771e405621ab56cfd9d3748bebc8fc7b6f4a74da058f2fc92fbb",
+    "targetKcalMol": 61.447442677484105
+  },
+  {
+    "entityId": "f1e6bf75da76d590a37ce14a8f116bfbd500697aa22776c6def56ad0aa947d65",
+    "targetKcalMol": 58.85302860257616
+  },
+  {
+    "entityId": "5f312f877458094465c488ad5d8b5585854e1c0ea4048468a5691fc2de3b8cdc",
+    "targetKcalMol": 77.22868785168794
+  },
+  {
+    "entityId": "0d408af836dfc1c49e75e717ffb8edac6cf4362644b903cd4b70aa5c50272a6a",
+    "targetKcalMol": 37.28651254358465
+  },
+  {
+    "entityId": "2312818b915b5c58bfade6d135fde5c596661cf07926bbbaa1ad9859f2daf23a",
+    "targetKcalMol": 73.66260673185207
+  },
+  {
+    "entityId": "c344290d1a4e20fa1025b76b0e55a8d48fd0dccdef3500ee01d9835080609198",
+    "targetKcalMol": 75.35160934952091
+  },
+  {
+    "entityId": "027dd07d6961a3dc8cbf97cb8777dc4f08c53032167d1e864f8710dd7eb4e21b",
+    "targetKcalMol": 47.89203447592081
+  },
+  {
+    "entityId": "106bd4af62b5117d67c74615e6c0560ae39c93b48fc37d6abbf98507edf56784",
+    "targetKcalMol": 60.019019016456696
+  },
+  {
+    "entityId": "2d6e8eaa621210e16701fbd2f48c9218e75194f809fd86b25ee874a0618ee6fa",
+    "targetKcalMol": 64.95453414175245
+  },
+  {
+    "entityId": "3064238d0a04c89394ef1e30c219bc86cd982a64d696e4df6b47a4a62dc91973",
+    "targetKcalMol": 69.57181160241271
+  },
+  {
+    "entityId": "d46214767bd4de4bcd152710e1d842076f5acb1e4513e542c15b21ec26602321",
+    "targetKcalMol": 78.72592043663008
+  },
+  {
+    "entityId": "0a1b6d0d4811a7a18b5cb3de9f6d281369f872f395f23be1499d51c2fbd3660c",
+    "targetKcalMol": 59.70077884173861
+  },
+  {
+    "entityId": "fe8983d03f564ef68155e2e48304888034761e72ff01587204bf32a190afdece",
+    "targetKcalMol": 70.75817599387847
+  },
+  {
+    "entityId": "286422ca34fce8b43b2e8c1437aa5ff15faffefa6fd394e5dfaf69c97240fdaf",
+    "targetKcalMol": 77.16668301309619
+  },
+  {
+    "entityId": "008d91d6a48226d48eb4053bf4ed8f2f861f703a587693d83d3044083b9b6b8f",
+    "targetKcalMol": 79.19624255247072
+  },
+  {
+    "entityId": "bd0d2efab01cbc65be7ebba2583e344dcf9fc6279cf932f380475c0fc7561ad6",
+    "targetKcalMol": 92.07638529899396
+  },
+  {
+    "entityId": "c2dddcd37b520f915a7ca6b0df875ea7a70bc36d34040f36a5d0680275ac1be1",
+    "targetKcalMol": 75.29133329951128
+  },
+  {
+    "entityId": "5779914d8ce13461c644cb70ff9df3c1c4c4e70ebcc98dfd87ad3554c7c88880",
+    "targetKcalMol": 80.25506564332954
+  },
+  {
+    "entityId": "8ed773cf1397ec9b6d95000a216a017d57bc59ffe1f42300e2b485d50647622f",
+    "targetKcalMol": 72.87060631686109
+  },
+  {
+    "entityId": "3b58afdb19502387f1e02a9f27cb9ddc564d46e1e3331bf9316ca8b2c3654e7c",
+    "targetKcalMol": 77.48170782938723
+  },
+  {
+    "entityId": "37f8437193c093f5f3101134920023d4ae73f16fbf80b8abb956d2eab7a9fd1e",
+    "targetKcalMol": 77.73024111406994
+  },
+  {
+    "entityId": "b2eb94adac14fa01ad2629c15c784a5de5f0091554352d422d8be2eba6d85ed8",
+    "targetKcalMol": 70.40552570964155
+  },
+  {
+    "entityId": "bbc4f58795102471f71cc116a4fab14da04bc4e6164daebb4730fde7d56d290f",
+    "targetKcalMol": 88.59526707934401
+  },
+  {
+    "entityId": "82f599ca7785a951aee8b929a8f5727f1d7f085621fddbc559019ae82b36bc2c",
+    "targetKcalMol": 81.17377653632411
+  },
+  {
+    "entityId": "748cc396382d9462f3352bc978dd99538bbdcc1f7c0490fa7a9abba1ed5cdcc5",
+    "targetKcalMol": 81.47565628405573
+  },
+  {
+    "entityId": "f8034f14f7f2895296ae5da7b137a24399aded2fc73389764259c46a675d3d5b",
+    "targetKcalMol": 56.554317072116646
+  },
+  {
+    "entityId": "3bd862375444f9b655267fe64b4bc1b96349d364ac5129e5beb5d11cb1c469b3",
+    "targetKcalMol": 79.43295606878473
+  },
+  {
+    "entityId": "dc32bbbd3738d407399c68abb325bb68914c57feddb332550dd9a91ed53ce0ad",
+    "targetKcalMol": 80.16239880926332
+  },
+  {
+    "entityId": "2404fafa2e2c64690941e50d3fbc0628b37fdc05e43536a423d7075884c0f6e5",
+    "targetKcalMol": 72.77909159020419
+  },
+  {
+    "entityId": "202ae56a99615e4c82ece9d8a43d6599c003d88d60cb8e0a95f64a74e4c060d2",
+    "targetKcalMol": 74.80172028746983
+  },
+  {
+    "entityId": "181e8058720fa46c8d3a81e7e5c08ce4a0ba641d705853b1c88c29536e6f1fc4",
+    "targetKcalMol": 59.47552929590438
+  },
+  {
+    "entityId": "42a9d08e1c0a34028e660c2e266aa20aa60457fc68c4127fa9007f2a774cf1b2",
+    "targetKcalMol": 87.803882878703
+  },
+  {
+    "entityId": "2c1e0525412f849e2e04179c66e76e295f2bc79aa4e7912862948c2301019308",
+    "targetKcalMol": 68.64322622032068
+  },
+  {
+    "entityId": "59bdbb93305fc2f815ec446bbdd92c6098c278e2e0b536ea16d338e02c1a51f2",
+    "targetKcalMol": 94.81264224292681
+  },
+  {
+    "entityId": "916867aac256aeb719638a6aaf16d355abfd8cd6774778d5781f64eae1dad4fb",
+    "targetKcalMol": 74.05816109383795
+  },
+  {
+    "entityId": "898000eb9dec3890f8209b009de9a4a209f866604b0b66cc537e58ad49cfc605",
+    "targetKcalMol": 84.96688556379922
+  },
+  {
+    "entityId": "d4663282958f0b37b299276114262c3640810146ec195aca0cf35d73b6b6f03e",
+    "targetKcalMol": 82.84415969289148
+  },
+  {
+    "entityId": "2007743ccaa65a42002aedef615b65f7328199477b0871fee70944bb3d5c866b",
+    "targetKcalMol": 79.9032725370289
+  },
+  {
+    "entityId": "04b663c8851508a79515f43e86d40006e40178fa518095d5efb82b0c54208bb1",
+    "targetKcalMol": 70.02651437989516
+  },
+  {
+    "entityId": "189f41f2affa6d0a62431bd547e7d90cd0c6c5b26cf1f58bc3bed140698bc8c2",
+    "targetKcalMol": 79.65099176559124
+  },
+  {
+    "entityId": "0a3b921fcf15e119392c68ea20fba2f50ff3c3e04fc329d9d3e83cb3925ea619",
+    "targetKcalMol": 85.6514544742904
+  },
+  {
+    "entityId": "d6a7b48596fdbd048355fd06d166ed0d923cd7d1e7251605f05795d9e9af1aff",
+    "targetKcalMol": 68.43399950144976
+  },
+  {
+    "entityId": "ccdc4e5aad3229f90f5849aa9dfe830f9fd9a991cb389c46e84bc53ed7db30b8",
+    "targetKcalMol": 75.20743904785922
+  },
+  {
+    "entityId": "370d0a338b61500ff3946f846f6b4c0af36754917997cf632ed34bf662ccf8ab",
+    "targetKcalMol": 83.96695486464068
+  },
+  {
+    "entityId": "e0c74b18447632f0c4ad6e85a0e1e66381d2c083f0a4d6a581977a3d2d736302",
+    "targetKcalMol": 83.49505707247954
+  },
+  {
+    "entityId": "b86eba34bb4040ef4c630549b32a710b5a6ebf3bf781f3c10c733dad2bab181d",
+    "targetKcalMol": 79.9324027818111
+  },
+  {
+    "entityId": "b981f2b9ac582131c57c9274af0cfed02cf30aea96afe08c6f3fedbedf0ba324",
+    "targetKcalMol": 78.25998586700189
+  },
+  {
+    "entityId": "2e1d4f45a95c6c96846b38896f59860d2aacc064438d3ec2921682da053a53f4",
+    "targetKcalMol": 51.667498564545895
+  },
+  {
+    "entityId": "5f6fed30bd5e42e772d0d618a91f0a3c6277645642248a58bd1150c19a119320",
+    "targetKcalMol": 68.58707792763744
+  },
+  {
+    "entityId": "cd3107922ea1f61226904c6463cf5c2d1168c61e4cc45aff649c00b76a7f28cd",
+    "targetKcalMol": 83.47884160018293
+  },
+  {
+    "entityId": "b8ad4943860c43fb0270821bd1780fffe0729b3b50ddd67da8fcab37db22ee63",
+    "targetKcalMol": 63.44275149470195
+  },
+  {
+    "entityId": "23136dedc7352fb58e3e3f3526c7c59c972987ca85933d340f7cec6410df7c6d",
+    "targetKcalMol": 74.46745038318477
+  },
+  {
+    "entityId": "51aa0c5c824880a2a9a58ee14f67ac26e3aa27d5c15fa2c3f8c39e1fa05153cd",
+    "targetKcalMol": 59.88695713760808
+  },
+  {
+    "entityId": "a8254c3c08e2c0e547b632c8203ce7d0799b7bb10bae791c90c44852f148db1f",
+    "targetKcalMol": 73.22039955042965
+  },
+  {
+    "entityId": "f5456d96db99556d86de9c7520b8cd1af3216f62ad9d031808f37982cfc10057",
+    "targetKcalMol": 58.05379237588568
+  },
+  {
+    "entityId": "95a1d31664604a75d819825b8b606e8fd776909812e26949f1050ba7af9de96b",
+    "targetKcalMol": 56.38112257479315
+  },
+  {
+    "entityId": "231d264f195ae9ce059929e66a67c1db537295a8a6740625508257868711c2da",
+    "targetKcalMol": 72.96746616919245
+  },
+  {
+    "entityId": "85fb576ea0aa5e99fbb68a6648c7e0acfd875dc9fdb17169275d57ae26de0275",
+    "targetKcalMol": 102.61697129595086
+  },
+  {
+    "entityId": "aaae59a7a2c2c015847d3de955441702c20ce47c2df9db98fc30832a3a6f9a38",
+    "targetKcalMol": 74.07220914839763
+  },
+  {
+    "entityId": "2aa8b1e708a034c42bcacc520e38d626c52ad773800eca1e37290fa7d0eb09cc",
+    "targetKcalMol": 65.07695684756527
+  },
+  {
+    "entityId": "023ee7548b0ebe04ed1065e90868c7bb39fa847ce2ef16b3d234b008bb81f7cd",
+    "targetKcalMol": 60.537603513422255
+  },
+  {
+    "entityId": "4453508c3710348767d0c09d8951cbb5718d9740eb9649647addca777ebaede5",
+    "targetKcalMol": 77.67934507564223
+  },
+  {
+    "entityId": "0001e5b0ef72cabda62aff67153cee95d4fdc5255fe322ee3fc3d6f21043a62f",
+    "targetKcalMol": 80.79983924817134
+  },
+  {
+    "entityId": "954a0553c83e28fd4d12fda2d030f2f94d6f66e262cca33ece42ea95de8429b3",
+    "targetKcalMol": 77.3994720851424
+  },
+  {
+    "entityId": "f002317345d90ae8811b318fb842d9a93d5a85e175755c9a0bfd68765a9f5e58",
+    "targetKcalMol": 81.67015723802524
+  },
+  {
+    "entityId": "5204319660b3b7632bf02937502eb7065f52f3f26a5678c5fb114537f9e88a23",
+    "targetKcalMol": 92.40722523645582
+  },
+  {
+    "entityId": "2c4f8e6bd9770d380872ee9662614c504652011f062d80027271ec7debf74225",
+    "targetKcalMol": 74.63290706125917
+  },
+  {
+    "entityId": "3d7270c3c418fffcc799809bfdca494e4947c389d617e0e8af0a2ddeac9af3e5",
+    "targetKcalMol": 72.8842853959004
+  },
+  {
+    "entityId": "754a6114913bc532715c27a3434413fec0db3bcfe550bf9647c3fdfc127d8683",
+    "targetKcalMol": 69.80211887455425
+  },
+  {
+    "entityId": "16eeef1dabb96cac763b1b7be8ef14fb8f841ee3511b8a08fbd506e3cb0c86fe",
+    "targetKcalMol": 84.0896630872403
+  },
+  {
+    "entityId": "d1b6a639207358ccd614d69c8274359bcc5bfb72abf3ab81156dbb77d313e5e0",
+    "targetKcalMol": 81.5814305360118
+  },
+  {
+    "entityId": "e7600b5ef2b55003b8e1aed2f07a5c4de0c316bb1ae290b5ba74ba7bd183958b",
+    "targetKcalMol": 82.43287492340369
+  },
+  {
+    "entityId": "21009afc558be62aab54ac526bfa56eb4cda5b3ec9b4d24a21e8a8964f23302d",
+    "targetKcalMol": 76.51881964168933
+  },
+  {
+    "entityId": "12560740d137485ee20ccc5f96c93d0a823da0d24093968f627013e1771b3259",
+    "targetKcalMol": 68.99434663644479
+  },
+  {
+    "entityId": "443d356f1eba13eeaee9ab38bb7ef56924e5f7ef3aad93bacd8c5788ce500cf5",
+    "targetKcalMol": 79.95969944396802
+  },
+  {
+    "entityId": "a4fa420fccc604a790e191486d9c9be044fbff2eb58cb0b9af57e5a62be08d67",
+    "targetKcalMol": 42.63794094823879
+  },
+  {
+    "entityId": "52982d421db5f7395406ba639ef1ffb7a209a0f13d2a3c35d37ce257f725088d",
+    "targetKcalMol": 76.27180555749965
+  },
+  {
+    "entityId": "b5773df0d07cc8f4ae94dfe34f5b80201f301660b8c3506a3d48465b5aba151a",
+    "targetKcalMol": 85.80433523501506
+  },
+  {
+    "entityId": "c68bd00203bbeff319a9431c739319b4a84e8e74848d5ec36f35137f2b7b6ca0",
+    "targetKcalMol": 71.30065542409011
+  },
+  {
+    "entityId": "fc4ae86d88369a1c648c981601b39b6ff873c42b29e970ef77120ebbc85a2dd3",
+    "targetKcalMol": 79.02566539709278
+  },
+  {
+    "entityId": "0bc4eea8dae8d10ed3e972a2c9e44c2e87271c0cab82139ffdb751c3dc9250e0",
+    "targetKcalMol": 80.76224390057541
+  },
+  {
+    "entityId": "bdda8a0cb5b35e2f892b62bd4fc24426619f65638f6d1da2ca8e31761d080a1a",
+    "targetKcalMol": 55.80396634350291
+  },
+  {
+    "entityId": "ea9259aea00c52cf93d4830b4e4202bc27c011dabc85f5f9200550c260bca33f",
+    "targetKcalMol": 71.94748214975243
+  },
+  {
+    "entityId": "d46ec2ee5041935585dc2b77c43a5395162566869dc6557a35f958a7bb6168df",
+    "targetKcalMol": 84.84436308403656
+  },
+  {
+    "entityId": "dad602506f4b07ae0977f204218aa08863682424ba33cf38dc72c19d60b70899",
+    "targetKcalMol": 74.2870269766936
+  },
+  {
+    "entityId": "199722da19ac869aba958f61db5b1a8bcb94c6c2114f6fe1ac677d964107e53f",
+    "targetKcalMol": 80.29413187312912
+  },
+  {
+    "entityId": "0a24404812d876b3ef04a41a75fefba9c8c2a6f8723d5f64aa933430a7882ec0",
+    "targetKcalMol": 71.2753875000817
+  },
+  {
+    "entityId": "58032aff7ec6f85927d26cfaf35205dfdbdd2003528f59de0580e16900ce89f7",
+    "targetKcalMol": 88.19849785902352
+  },
+  {
+    "entityId": "02e2cdeb07d90107cd57225a0806d0b2766f8d181caa46c84478fa8418a4b3e5",
+    "targetKcalMol": 72.56148071724238
+  },
+  {
+    "entityId": "52b7af994c37b5bc97966291bdba0244026b88add5a9603da23f17de6042042c",
+    "targetKcalMol": 79.1842188433966
+  },
+  {
+    "entityId": "a80af4ed440e87348d607c012f80aa80e6a1d3591b97634604b57c536819e30c",
+    "targetKcalMol": 57.40062403948559
+  },
+  {
+    "entityId": "ef0d85ac7b42a7e4c8a52bbc1efa83e8e5f89d3dc9fac8bdc4c73470911210cb",
+    "targetKcalMol": 58.897998441496384
+  },
+  {
+    "entityId": "1679c3be5f1fe9dc59b640947e2a04701f13eabb97ed864b314445739c0702cd",
+    "targetKcalMol": 57.609626737488725
+  },
+  {
+    "entityId": "cba21e600608c25e9caf2b99f569baddd5b77b26e0cf6760751c8cc836af22f9",
+    "targetKcalMol": 75.48894858302356
+  },
+  {
+    "entityId": "048386f867a4ec5d00dd822b5ca07794a385b384ddc185ecc9baaf817c58790f",
+    "targetKcalMol": 82.31462641062808
+  },
+  {
+    "entityId": "2b32dff094cb512d6b7dd5167a5d1e4ea4a84dc6b85207dc6895297734d99a0c",
+    "targetKcalMol": 80.44176602705284
+  },
+  {
+    "entityId": "93c08a5d4d4b5f0ece0d4f41b11859aef0f0a897a09031059bc272ce1557c414",
+    "targetKcalMol": 65.00289378688649
+  },
+  {
+    "entityId": "bbbb82a76c3fa3bc69417f1065a9e6fce318023eb691d7e2bcc17a2098d69960",
+    "targetKcalMol": 67.38877642341686
+  },
+  {
+    "entityId": "010ba2cc971a0fccd8c64c992550e6e80f67533a7033cb81404a573831a09f5b",
+    "targetKcalMol": 76.11643672169794
+  },
+  {
+    "entityId": "0e34d285ce40b00bf7bb494ccf0ecafcef0afd97f03f1ac93a451e9871451d0b",
+    "targetKcalMol": 85.37932557828208
+  },
+  {
+    "entityId": "4487bd582cd0ff96e41c916d1d6b7382afbfeb89bd226ea14e433b49e7791a39",
+    "targetKcalMol": 70.64552800314232
+  },
+  {
+    "entityId": "ef6c80ed314f5a09fce7b9809d7e47fc46d6b09b7ab9cdc48f461eee4bba6fe9",
+    "targetKcalMol": 64.09536134765494
+  },
+  {
+    "entityId": "d1cb7afa97b855789dcbdea0da19bc0a5ce35bef5b376ce9f3c297dfe86e2cbb",
+    "targetKcalMol": 78.83478642774116
+  },
+  {
+    "entityId": "eb972d9b2a93d15c99cda3de3f3ebd80653baf7f703d98c6817e5d241d23bd1c",
+    "targetKcalMol": 90.28975350231212
+  },
+  {
+    "entityId": "7630868b4b69c9f03c6da9f8617ceb7483c558fe4406361090544f12dc3fa905",
+    "targetKcalMol": 50.38326842299921
+  },
+  {
+    "entityId": "c1c1f659bae9df69a455e34dc9d3deccbcb2c673df0bb8606e37a909f19a0159",
+    "targetKcalMol": 83.90476679322273
+  },
+  {
+    "entityId": "525df7e5b33421b4138fd92d62b8cfbfe9d6137627eb6f04e25fac740fd935b0",
+    "targetKcalMol": 72.41209643935508
+  },
+  {
+    "entityId": "ed4e790c70784d48968c65cc4ae889d7e388559188ce2d44ad1e8709589f3e79",
+    "targetKcalMol": 85.45503961640497
+  },
+  {
+    "entityId": "26e09f6fb0c9fff5968a360816781d29495c32ee12503e6eebe08a664774877d",
+    "targetKcalMol": 76.52986694614629
+  },
+  {
+    "entityId": "185d287ff7bfdbdf5be6fd5d99c6e18696e89321ef99abd56e5c65bda1586683",
+    "targetKcalMol": 75.20832885629989
+  },
+  {
+    "entityId": "8f969661788e894288f1371be8816bb67d76060449161f9330927ec25d130579",
+    "targetKcalMol": 89.56738781367403
+  },
+  {
+    "entityId": "621beb34b7eaf3ed36144fac4010c7a0849d4bc373a1f1337e263f853facb98b",
+    "targetKcalMol": 76.36893649390913
+  },
+  {
+    "entityId": "1444ac91aa07a8435efc8451c015c89d30fd8a3c262245db010b708082586c06",
+    "targetKcalMol": 73.47496822139874
+  },
+  {
+    "entityId": "888532566aa33f29b1a198157875d8376ba3052d50fa4d810699b1dfda723ed6",
+    "targetKcalMol": 87.89840400327375
+  },
+  {
+    "entityId": "a9d6c997af61c99360e4c56a6a63b460612eb4d3eb223a0acbc2bed0d03d9182",
+    "targetKcalMol": 87.01886852671305
+  },
+  {
+    "entityId": "3570d888895a70f572afa9d975d08cdf4d3c65c18a1652c21061f142260f365b",
+    "targetKcalMol": 70.44951161376775
+  },
+  {
+    "entityId": "cf02ee2033f2df4f3646a82e56cd489aac7210f00c922ebff9a5247777fc2be5",
+    "targetKcalMol": 77.92086343205028
+  },
+  {
+    "entityId": "76d7322613dc78afdd7bac9b6ce48c3e722e95b31af950d749e79b3b6845745b",
+    "targetKcalMol": 75.32877114225357
+  },
+  {
+    "entityId": "f7223fd9c40e2c8837eda6e833ff96e2e8f839ac67575b5244d0c89512ee29a3",
+    "targetKcalMol": 76.63962776572134
+  },
+  {
+    "entityId": "c934880a1b3fd0489a0d4be94d6597986612435ea8c778ac95bce5d0e21db1cb",
+    "targetKcalMol": 53.062167863439754
+  },
+  {
+    "entityId": "a99aecbec4f5e222e077e8df64f6f99f2f70903f3dd2f43ce76fa70033252607",
+    "targetKcalMol": 86.46854334555246
+  },
+  {
+    "entityId": "608fc53b8e1a98bf6d22a65e6a9c3b52cc41a462adcdf6721f5bca928f99a1bb",
+    "targetKcalMol": 77.49845417461438
+  },
+  {
+    "entityId": "947a6fabd71e9a4752ff43d020a6cca0534b1aefa3568c95fffbdd55d41043fe",
+    "targetKcalMol": 85.57837534847658
+  },
+  {
+    "entityId": "a573fa771e1432a10de22fbec2582943bc5bc27584f5c98e38c5cc56d975fe3f",
+    "targetKcalMol": 79.239294722458
+  },
+  {
+    "entityId": "e5ca45b72d69aad6787f9a496a60409553440d576a102ace2dca9869094ba8e3",
+    "targetKcalMol": 75.72240783530651
+  },
+  {
+    "entityId": "dad042fdf077388475e561aae3f6c78b6f3e6c75bab0d9a6113cbc7aec892a9e",
+    "targetKcalMol": 86.66677107839769
+  },
+  {
+    "entityId": "b7ab8d44a31edfaf6f6483a46f38b6e04608f1e86f1376d30087174e4940c1cd",
+    "targetKcalMol": 75.79114773305264
+  },
+  {
+    "entityId": "93296be674c246338f61494dd1284b644b16edc918fd1b32942d3687c0fc447b",
+    "targetKcalMol": 75.02997121098088
+  },
+  {
+    "entityId": "0603ad48609de5d6b22ae62e262a66bdbf588e48b883521aa82e0e7cab3443c2",
+    "targetKcalMol": 79.2853733706288
+  },
+  {
+    "entityId": "6108883f14587004505392b608c2c8328a2600ad9bd18417e5662fc60ff32970",
+    "targetKcalMol": 71.77877748267383
+  },
+  {
+    "entityId": "660cd260c00926a4a3071cd2f97e89bd2e6ad848baf0799e1901925f9e3a5b35",
+    "targetKcalMol": 64.04147773668319
+  },
+  {
+    "entityId": "f3f6711b87fd16ff3eb72e4bbe415a733fcdcf44875f3a0f1bbc8ca9c38cdeb6",
+    "targetKcalMol": 84.81487013876176
+  },
+  {
+    "entityId": "596da23f75e5c9e66bf2625a6b3ea8a347079d74f659625ca1cab95d1b36a008",
+    "targetKcalMol": 78.69238193775618
+  },
+  {
+    "entityId": "c912cffd932d6348735ee92bc89d372bfd165f78b11e1452e779592599c1ebee",
+    "targetKcalMol": 77.43557019520176
+  },
+  {
+    "entityId": "a8ac9df709a8437c7f1db2061dbd4cbeed9dd46ce6b5bd90542c4aee00021ffc",
+    "targetKcalMol": 68.02741038542172
+  },
+  {
+    "entityId": "9a85adc972ceab0b404ac465a6aa0d4da9b293ab7d2eb1feaef4393279c9e94d",
+    "targetKcalMol": 59.484529036771164
+  },
+  {
+    "entityId": "d1b30fb8b2ad70a5f629dfcb439bbd29c79cbe3cfd8c833b1af0e58251e13778",
+    "targetKcalMol": 87.8172180825486
+  },
+  {
+    "entityId": "3607be66a41006c9b1786d55b619b2e44ad8ff420c58b7f13fc331473c2bef81",
+    "targetKcalMol": 76.63644629273222
+  },
+  {
+    "entityId": "c68282b5fc5de867d23f39fcfbc7f15201538458ff15cc294d224393b158bfa9",
+    "targetKcalMol": 69.92418640997948
+  },
+  {
+    "entityId": "6c484e44f58774f7f2269ab87eee2715368870a3b1e88851170098f01d0557ec",
+    "targetKcalMol": 85.21123147795697
+  },
+  {
+    "entityId": "b82a2418a786c1b76a871f35b826efd1b7b5a08eb09cfd6f9610ef3a982679f1",
+    "targetKcalMol": 88.02183072425578
+  },
+  {
+    "entityId": "99507c10b55aea168c417189df2f142e7ca978631a6e1e6683599d150bc63a14",
+    "targetKcalMol": 62.385706138145
+  },
+  {
+    "entityId": "f7e0051f25c347b04a2a35473622543c6324e32f5ac838ff3c78f5e92b07d008",
+    "targetKcalMol": 51.49428649685797
+  },
+  {
+    "entityId": "7878761bbf3638c3c421d9773163f226313b12ae78011d18273a902413c125d3",
+    "targetKcalMol": 76.88293326911662
+  },
+  {
+    "entityId": "861f1ca613b50ed15b0cec7622c78273d8854171da471e73672894dcf598c8ab",
+    "targetKcalMol": 92.31365416124117
+  },
+  {
+    "entityId": "434553a9e3864044c00d3156a08e5e1765f09c3d9980b27dc92be8cb29de3d9e",
+    "targetKcalMol": 81.52580684119403
+  },
+  {
+    "entityId": "6a0228569d49440ed86c665eed62435af6bbf4960567af173abc30f35fc3ed9c",
+    "targetKcalMol": 85.98655708361548
+  },
+  {
+    "entityId": "658349a71b2a54ecf597523c8b4e688626ff161dfc5d9b94331cfacec534cd26",
+    "targetKcalMol": 96.78944078567838
+  },
+  {
+    "entityId": "77fd5459c23660710daeecdd99818ba58b17826ea0c47424957ef1df8ffc8ee6",
+    "targetKcalMol": 76.81032728543687
+  },
+  {
+    "entityId": "a8b27438886399fe9c1b4e88b957c4580a0d0b9bbf37410cbf64137cfe065692",
+    "targetKcalMol": 72.30017447710725
+  },
+  {
+    "entityId": "332cf14ee2040b143eaf9f6dc6e380789c2139ed2eb36c3f7dbd6ffb0dd7a770",
+    "targetKcalMol": 79.47389666939307
+  },
+  {
+    "entityId": "fe74196ad125bf07bab74d54f0e28aafeb97c970427daacf1595c00c1f6746a4",
+    "targetKcalMol": 84.84173256431768
+  },
+  {
+    "entityId": "64ff184b34d320fec646b1d611489ca60e83e1af3e394f0f083b767e7ad46df2",
+    "targetKcalMol": 78.84209503055445
+  },
+  {
+    "entityId": "ec5f13cf5e14c28d14451066816fdb50af00f4f10a6221e99a31ac7978aaab0c",
+    "targetKcalMol": 84.11973710627808
+  },
+  {
+    "entityId": "015830ec12a2e6a3e1e0744cdf1b34e3342883e106b7651185bef941dd94d640",
+    "targetKcalMol": 66.87557658523201
+  },
+  {
+    "entityId": "1c9f28a493358aa4b07d0d354ce821bdda7afe8e1e2bfeee3f16802b194c7d0d",
+    "targetKcalMol": 74.42615649469735
+  },
+  {
+    "entityId": "a3c43be1e06ed9e3dc2b0c034035af3c8055d1f5155bb0996ba7b0b2127317fa",
+    "targetKcalMol": 79.36513860984087
+  },
+  {
+    "entityId": "586f9fed2778172ad4d667d2e1873a84e4e81367a5a6f698201d65ff65f24ae7",
+    "targetKcalMol": 49.78272616861432
+  },
+  {
+    "entityId": "30c7e9ca33270906759d524880b7a687a86ca26241c6eaa71d17d06516ef1a95",
+    "targetKcalMol": 76.3630096668985
+  },
+  {
+    "entityId": "9c73746d451210057eb1450e16c950d1036e71e07573c24d7f599c545ab4b00b",
+    "targetKcalMol": 76.26161982364192
+  },
+  {
+    "entityId": "637c926b9c18aaa21abe3096a6f6a48e4df553eb7c399eb6eb0da078e1e3b7b9",
+    "targetKcalMol": 76.38170882171653
+  },
+  {
+    "entityId": "2b1612ca88257a2efbcfbb30cc1a9a4ab726ff9c7adb1c3ce0341f5c43aa0751",
+    "targetKcalMol": 92.96217829998477
+  },
+  {
+    "entityId": "054737702d7a314c0e770c5cf6273dc9950f157396f0eb416f73471d9a91ded9",
+    "targetKcalMol": 83.044213478257
+  },
+  {
+    "entityId": "ea48ee54a18295f184215f83be2e0103db67b11645e9697b6208cd8948f1311f",
+    "targetKcalMol": 74.93934315525075
+  },
+  {
+    "entityId": "27bf338c167ee2ed2940fda950df4b6bad3432c714fdae01e991d44449a1810a",
+    "targetKcalMol": 81.07659539904489
+  },
+  {
+    "entityId": "ecf665cb0b1b24a1be13049613e2eac6e32cd39cf0eac0e3f24050dd24a5340d",
+    "targetKcalMol": 80.83843484592035
+  },
+  {
+    "entityId": "e9baf779a02658b9d2fcbf2fdd3e93ca7c11043f0fdea1c652802334f66ff269",
+    "targetKcalMol": 77.29962654270639
+  },
+  {
+    "entityId": "bc638c9410f729f85c885a74535c7f21fc47e4e33cd0cb11970de3bd5d6dfc72",
+    "targetKcalMol": 81.05616620064029
+  },
+  {
+    "entityId": "d705f9fb6756c1139bda5e4c7f2d3c3baac08d03479d254f95f0795fa194bcc7",
+    "targetKcalMol": 77.34351957541367
+  },
+  {
+    "entityId": "060ffac73601792802422f52556e1bec67f9cbb19f8226ffc24d4ef91a12eb55",
+    "targetKcalMol": 80.9910834280272
+  }
+]
